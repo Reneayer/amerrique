@@ -1,0 +1,210 @@
+:root {
+    /* Paleta Dental: Azul Fresco, Celeste y Blanco */
+    --primary: #00a8e8;       /* Azul brillante pero suave */
+    --secondary: #007ea7;     /* Azul profesional para contraste */
+    --light-blue: #e3f2fd;    /* Fondo celeste muy tenue */
+    --white: #ffffff;
+    --text-dark: #2c3e50;     /* Gris oscuro para lectura fácil */
+    --text-light: #7f8c8d;    /* Gris suave para descripciones */
+    --bg-body: #faffff;       /* Un blanco con una pizca de cian */
+    --shadow: 0 10px 40px rgba(0, 168, 232, 0.08); /* Sombra muy ligera */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* Header - Estilo Limpio */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.logo span { color: var(--primary); font-weight: 400; }
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-menu li { margin-left: 35px; }
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover { color: var(--primary); }
+
+/* Botones con estilo "Soft" */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 12px; /* Menos circular, más profesional */
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 14px rgba(0, 168, 232, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    padding: 15px 35px;
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 10px;
+    border-radius: 12px;
+}
+
+.btn-secondary:hover {
+    background: var(--light-blue);
+}
+
+/* Hero Section */
+.hero { padding: 100px 0; }
+
+.badge {
+    background: var(--light-blue);
+    color: var(--secondary);
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    color: var(--secondary);
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    max-width: 500px;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    border: 5px solid white;
+}
+
+/* Services con diseño Minimalista */
+.services { padding: 100px 0; background: white; }
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--secondary);
+    margin-bottom: 60px;
+}
+
+.service-card {
+    background: var(--bg-body);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid #f0f4f8;
+}
+
+.service-card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateY(-10px);
+}
+
+.s-icon {
+    font-size: 2.2rem;
+    background: white;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 15px;
+    margin: 0 auto 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+/* Contact Card más amable */
+.contact-card {
+    background: var(--light-blue);
+    color: var(--secondary);
+    padding: 60px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.contact-info h2 { font-size: 2.5rem; margin-bottom: 15px; }
+
+.contact-form form {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form input {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.contact-form input:focus {
+    outline: 2px solid var(--primary);
+    background: white;
+}
+
+/* Footer */
+footer {
+    padding: 40px;
+    text-align: center;
+    background: #f8fafc;
+    color: var(--text-light);
+    border-top: 1px solid #eee;
+}
