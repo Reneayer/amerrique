@@ -16,6 +16,7 @@
             <ul class="nav-menu">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#servicios">Tratamientos</a></li>
+                <li><a href="#riesgo">Evaluar Riesgo</a></li>
                 <li><a href="#contacto" class="btn-cta-small">Contacto</a></li>
             </ul>
         </nav>
@@ -47,7 +48,7 @@
                 <div class="service-card">
                     <div class="s-icon">🦷</div>
                     <h3>Odontología General</h3>
-                    <p>Limpiezas, calzaduras y prevención para mantener tu boca sana.</p>
+                    <p>Limpiezas, calzaduras y prevención para mantener tu mouth sana.</p>
                 </div>
                 <div class="service-card">
                     <div class="s-icon">✨</div>
@@ -59,6 +60,27 @@
                     <h3>Implantes</h3>
                     <p>Recupera tus dientes perdidos con cirugía mínimamente invasiva.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA INTERACTIVA DE TIEMPO PERDIDO -->
+    <section id="riesgo" class="calc-section">
+        <div class="calc-container">
+            <h3>Calculadora de Riesgo Dental</h3>
+            <p>¿Cuánto tiempo llevas postergando tu última revisión? Descubre el impacto real en tu salud.</p>
+            
+            <div class="form-group">
+                <label for="meses">Meses desde tu última visita al dentista:</label>
+                <input type="number" id="meses" min="0" value="6" placeholder="Ej. 12">
+            </div>
+            
+            <button onclick="calcularRiesgo()" class="btn-calc">Calcular Diagnóstico</button>
+            
+            <div id="resultado-calc" class="resultado-box" style="display: none;">
+                <h4>Diagnóstico Estimado:</h4>
+                <p id="calc-riesgo"></p>
+                <p id="calc-consejo"></p>
             </div>
         </div>
     </section>
@@ -87,6 +109,330 @@
     <footer>
         <p>&copy; 2026 Amerrique Dental. Creado con ❤️ para tu salud.</p>
     </footer>
+
+    <!-- CHAT IA FLOTANTE -->
+    <div class="ia-chat-widget">
+        <!-- Botón Circular del Chat -->
+        <button class="chat-trigger" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </button>
+
+        <!-- Ventana del Chat -->
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="avatar-status"></div>
+                <div>
+                    <h4>Asistente Amerrique IA</h4>
+                    <span>En línea - Respuesta inmediata</span>
+                </div>
+                <button class="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            
+            <div class="chat-body" id="chatBody">
+                <div class="msg bot-msg">¡Hola! Soy el asistente virtual de Amerrique Dental. 🦷 ¿Tienes alguna duda sobre nuestros tratamientos o precios? Escríbeme.</div>
+            </div>
+            
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="Escribe tu duda aquí..." onkeypress="evaluarEnter(event)">
+                <button onclick="enviarMensajeBot()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESTILOS INTERNOS PARA LOS NUEVOS COMPONENTES (Teal & Navy) -->
+    <style>
+        /* Estilos de la Sección Calculadora */
+        .calc-section {
+            padding: 60px 20px;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+        }
+        .calc-container {
+            background-color: #0a192f; /* Deep Navy */
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .calc-container h3 {
+            color: #00b4d8; /* Teal */
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            font-family: 'Outfit', sans-serif;
+        }
+        .calc-container p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #00b4d8;
+            background-color: #1e293b;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+        .btn-calc {
+            background-color: #00b4d8;
+            color: #0a192f;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-family: 'Outfit', sans-serif;
+            transition: background 0.3s ease;
+        }
+        .btn-calc:hover {
+            background-color: #0096c7;
+        }
+        .resultado-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #1e293b;
+            border-left: 5px solid #00b4d8;
+            border-radius: 6px;
+            text-align: left;
+        }
+        .resultado-box h4 {
+            color: #00b4d8;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .resultado-box p {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .resultado-box p:last-child {
+            margin-bottom: 0;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        /* Estilos del Chat Flotante */
+        .ia-chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            font-family: 'Outfit', sans-serif;
+        }
+        .chat-trigger {
+            background-color: #00b4d8;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+        .chat-trigger:hover { transform: scale(1.05); }
+        .chat-trigger svg { width: 26px; height: 26px; fill: #0a192f; }
+        
+        .chat-window {
+            position: fixed;
+            bottom: 95px;
+            right: 25px;
+            width: 320px;
+            height: 420px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .chat-window.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .chat-header {
+            background-color: #0a192f;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .avatar-status {
+            width: 10px;
+            height: 10px;
+            background-color: #2ec4b6;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid #0a192f;
+        }
+        .chat-header h4 { margin: 0; font-size: 0.95rem; color: #00b4d8; }
+        .chat-header span { font-size: 0.75rem; color: #94a3b8; }
+        .close-chat {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .chat-body {
+            flex: 1;
+            padding: 15px;
+            background-color: #f8fafc;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .msg {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+        .bot-msg { background-color: #e2e8f0; color: #0a192f; align-self: flex-start; }
+        .user-msg { background-color: #00b4d8; color: #0a192f; align-self: flex-end; font-weight: 600; }
+        
+        .chat-footer {
+            padding: 10px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            background: #fff;
+        }
+        .chat-footer input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.88rem;
+            font-family: 'Outfit', sans-serif;
+        }
+        .chat-footer button {
+            background-color: #0a192f;
+            color: #00b4d8;
+            border: none;
+            padding: 0 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
+
+    <!-- PROGRAMACIÓN (JAVASCRIPT) -->
+    <script>
+        // Lógica de la Calculadora de Riesgo
+        function calcularRiesgo() {
+            const meses = parseInt(document.getElementById('meses').value);
+            const resultadoBox = document.getElementById('resultado-calc');
+            const calcRiesgo = document.getElementById('calc-riesgo');
+            const calcConsejo = document.getElementById('calc-consejo');
+            
+            if (isNaN(meses) || meses < 0) {
+                alert("Por favor, introduce un número de meses válido.");
+                return;
+            }
+            
+            resultadoBox.style.display = "block";
+            
+            if (meses <= 6) {
+                resultadoBox.style.borderLeftColor = "#00b4d8"; 
+                resultadoBox.querySelector('h4').style.color = "#00b4d8";
+                calcRiesgo.innerHTML = "<strong>Riesgo Bajo:</strong> ¡Excelente! Tu salud bucal está en el tiempo ideal de mantenimiento.";
+                calcConsejo.innerText = "Te recomendamos mantener tu agenda limpia con tu revisión semestral preventiva.";
+            } else if (meses > 6 && meses <= 18) {
+                resultadoBox.style.borderLeftColor = "#ffb703"; 
+                resultadoBox.querySelector('h4').style.color = "#ffb703";
+                calcRiesgo.innerHTML = "<strong>Riesgo Moderado:</strong> Es altamente probable la acumulación de sarro, gingivitis leve o inicio de caries profundas.";
+                calcConsejo.innerText = "Sugerencia: Necesitas una limpieza dental ultrasónica. Agenda antes de que se requiera un tratamiento costoso.";
+            } else {
+                resultadoBox.style.borderLeftColor = "#ff4d4d"; 
+                resultadoBox.querySelector('h4').style.color = "#ff4d4d";
+                calcRiesgo.innerHTML = "<strong>Riesgo Crítico:</strong> Postergar tu salud por tanto tiempo incrementa drásticamente riesgos de infecciones internas, pérdida de esmalte o daño estructural severo.";
+                calcConsejo.innerText = "Urgente: Requiere evaluación con radiografía digital inmediata para salvar piezas dentales.";
+            }
+        }
+
+        // Lógica de la Ventana del Chat IA
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('open');
+        }
+
+        function evaluarEnter(e) {
+            if (e.key === 'Enter') enviarMensajeBot();
+        }
+
+        function enviarMensajeBot() {
+            const input = document.getElementById('chatInput');
+            const body = document.getElementById('chatBody');
+            const texto = input.value.trim();
+            
+            if(!texto) return;
+            
+            // Añadir el mensaje del usuario a la pantalla
+            body.innerHTML += `<div class="msg user-msg">${texto}</div>`;
+            input.value = "";
+            body.scrollTop = body.scrollHeight;
+            
+            // Simular respuesta inteligente de la "IA"
+            setTimeout(() => {
+                let respuesta = "Entiendo tu consulta perfectamente. Para darte precios exactos según tu caso, lo ideal es una rápida valoración de nuestros especialistas.";
+                
+                const t = texto.toLowerCase();
+                if(t.includes('precio') || t.includes('costo') || t.includes('cuanto cuesta')) {
+                    respuesta = "Manejamos precios accesibles y planes de pago súper cómodos para calzaduras, implantes y diseño de sonrisa. ¿Te gustaría coordinar una cita de valoración gratuita?";
+                } else if (t.includes('dolor') || t.includes('emergencia') || t.includes('me duele')) {
+                    respuesta = "Si presentas dolor activo, te daremos prioridad de atención hoy mismo. Por favor, comunícate directamente a nuestro canal de urgencias.";
+                } else if (t.includes('limpieza') || t.includes('blanqueamiento')) {
+                    respuesta = "¡Genial! Contamos con tecnología avanzada de limpieza ultrasónica y blanqueamiento láser que cuida tu esmalte. Tenemos espacios disponibles para esta semana.";
+                }
+                
+                body.innerHTML += `<div class="msg bot-msg">${respuesta}</div>`;
+                
+                // Botón dinámico interactivo de WhatsApp
+                body.innerHTML += `
+                    <div class="msg bot-msg" style="background:#25d366; color:white; text-align:center; font-weight:bold; max-width:100%; cursor:pointer; border-radius:8px;" onclick="window.open('https://wa.me/50588888888')">
+                        💬 Agendar por WhatsApp
+                    </div>`;
+                
+                body.scrollTop = body.scrollHeight;
+            }, 1000);
+        }
+    </script>
 
 </body>
 </html>
